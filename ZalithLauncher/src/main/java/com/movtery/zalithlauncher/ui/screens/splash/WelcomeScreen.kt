@@ -1,19 +1,6 @@
 /*
- * Zalith Launcher 2
+ * MQLauncher (based on Zalith Launcher 2)
  * Copyright (C) 2025-2026 MovTery <movtery228@qq.com> and contributors
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/gpl-3.0.txt>.
  */
 
 package com.movtery.zalithlauncher.ui.screens.splash
@@ -78,7 +65,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.movtery.zalithlauncher.BuildKeys
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.legal.AvailableAgreement
 import com.movtery.zalithlauncher.ui.base.BaseScreen
@@ -126,7 +112,6 @@ fun WelcomeScreen(
         ) { screenType ->
             when (screenType) {
                 ScreenType.Watch -> {
-                    // 手表等方形或略宽的极小屏布局
                     WatchWelcomeScreen(
                         isVisible = isVisible,
                         started = started,
@@ -140,7 +125,6 @@ fun WelcomeScreen(
                     )
                 }
                 ScreenType.Tablet -> {
-                    // 平板布局
                     TabletWelcomeScreen(
                         isVisible = isVisible,
                         started = started,
@@ -154,7 +138,6 @@ fun WelcomeScreen(
                     )
                 }
                 ScreenType.Phone -> {
-                    // 手机横板布局
                     val availableWidth = minOf(maxWidth, 1280.dp) - 60.dp
                     val terminalWidth = availableWidth * (1.35f / 2.35f) - 20.dp
 
@@ -165,7 +148,6 @@ fun WelcomeScreen(
                             .padding(all = 20.dp),
                         horizontalArrangement = Arrangement.spacedBy(20.dp)
                     ) {
-                        // 终端卡片布局
                         WelcomeTerminal(
                             isVisible = isVisible,
                             modifier = Modifier
@@ -251,7 +233,6 @@ private fun WelcomeTerminal(
     var welcomeText by remember { mutableStateOf("") }
     var welcomeFinished by remember { mutableStateOf(false) }
     val cursorTransition = rememberInfiniteTransition(label = "WelcomeCursor")
-    // 终端指针循环动画
     val cursorAlpha by cursorTransition.animateFloat(
         initialValue = 1f,
         targetValue = 1f,
@@ -268,7 +249,6 @@ private fun WelcomeTerminal(
         label = "WelcomeCursorAlpha"
     )
 
-    // 控制WELCOME标题的打字动画
     LaunchedEffect(Unit) {
         welcomeText = ""
         welcomeFinished = false
@@ -277,10 +257,7 @@ private fun WelcomeTerminal(
             welcomeText += character
             delay(85.milliseconds)
         }
-
-        // 中途小小休息
         delay(420.milliseconds)
-
         "COME!".forEach { character ->
             welcomeText += character
             delay(85.milliseconds)
@@ -335,7 +312,6 @@ private fun WelcomeTerminal(
                     .fillMaxSize()
                     .padding(all = contentPadding)
             ) {
-                // 左上角标签
                 Surface(
                     shape = CircleShape,
                     color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
@@ -345,7 +321,7 @@ private fun WelcomeTerminal(
                             horizontal = if (compact) 8.dp else 12.dp,
                             vertical = if (compact) 4.dp else 7.dp
                         ),
-                        text = "♥ MADE WITH HEART ♥",
+                        text = "♥ MQLAUNCHER ♥",
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         letterSpacing = if (compact) 0.6.sp else 1.4.sp
@@ -366,7 +342,6 @@ private fun WelcomeTerminal(
                         letterSpacing = if (compact) (-1).sp else (-2).sp,
                         maxLines = 1
                     )
-                    // 模拟终端指针
                     Text(
                         modifier = Modifier.alpha(cursorAlpha),
                         text = "_",
@@ -389,7 +364,7 @@ private fun WelcomeTerminal(
                         offsetX = 0.dp,
                         offsetY = if (compact) 0.dp else 48.dp
                     ),
-                    text = stringResource(R.string.welcome_screen_subtitle),
+                    text = "Free Minecraft Launcher for Android & PC",
                     style = if (compact) {
                         MaterialTheme.typography.bodySmall
                     } else {
@@ -520,7 +495,6 @@ private fun TabletWelcomeScreen(
                     modifier = Modifier.welcomeEntrance(isVisible = isVisible, delayMillis = 300)
                 )
 
-                // 终端卡片布局
                 WelcomeTerminal(
                     isVisible = isVisible,
                     modifier = Modifier
@@ -597,7 +571,6 @@ private fun WelcomeInformation(
     }
 }
 
-/** 产品横幅 */
 @Composable
 private fun ProductBanner(
     modifier: Modifier = Modifier,
@@ -618,7 +591,7 @@ private fun ProductBanner(
         )
 
         Text(
-            text = BuildKeys.LAUNCHER_NAME,
+            text = "MQLauncher",
             style = if (compact) {
                 MaterialTheme.typography.titleSmall
             } else {
@@ -687,11 +660,7 @@ private fun WelcomeIntroduction(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = stringResource(R.string.welcome_screen_intro_primary, BuildKeys.LAUNCHER_NAME),
-                    lineHeight = if (compact) 20.sp else 26.sp
-                )
-                Text(
-                    text = stringResource(R.string.welcome_screen_intro_core),
+                    text = "Welcome to MQLauncher! Play Minecraft Java Edition smoothly on your phone with Bedrock-style touch controls.",
                     lineHeight = if (compact) 20.sp else 26.sp
                 )
             }
