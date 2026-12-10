@@ -18,16 +18,26 @@
 
 package com.movtery.layer_controller.layout
 
+import android.graphics.BitmapFactory
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
@@ -59,17 +69,31 @@ private data class ButtonTextStyle(
     val textUnderline: Boolean
 )
 
+@Composable
+private fun rememberBedrockButtonBitmap(rawText: String): ImageBitmap? {
+    val resName = when (rawText.trim()) {
+        "ESC" -> "ic_bedrock_pause"
+        "T" -> "ic_bedrock_chat"
+        "..." -> "ic_bedrock_inv"
+        "◄" -> "ic_bedrock_sprint"
+        "▲" -> "ic_bedrock_jump"
+        "▼" -> "ic_bedrock_sneak"
+        else -> null
+    } ?: return null
+
+    val context = LocalContext.current
+    return remember(resName) {
+        val resId = context.resources.getIdentifier(resName, "drawable", context.packageName)
+        if (resId != 0) {
+            BitmapFactory.decodeResource(context.resources, resId)?.asImageBitmap()
+        } else {
+            null
+        }
+    }
+}
+
 /**
  * 基础文本控件
- * @param allStyles 当前控制布局所有的样式（用于加载控件的样式）
- * @param enableSnap 编辑模式下，是否开启吸附功能
- * @param snapMode 吸附模式
- * @param localSnapRange 局部吸附范围（仅在Local模式下有效）
- * @param getOtherWidgets 获取其他控件的信息，在编辑模式下，用于计算吸附位置
- * @param snapThresholdValue 吸附距离阈值
- * @param eventHandler 事件处理器
- * @param drawLine 绘制吸附参考线
- * @param onLineCancel 取消吸附参考线
  */
 @Composable
 internal fun TextButton(
@@ -103,13 +127,39 @@ internal fun TextButton(
 
         val locale = LocalConfiguration.current.locales[0]
 
+        val buttonTextStyle = when (data) {
+            is ObservableNormalData -> ButtonTextStyle(
+                text = data.text,
+                textAlignment = data.textAlignment,
+                textBold = data.textBold,
+                textItalic = data.textItalic,
+                textUnderline = data.textUnderline
+            )
+            is ObservableTextData -> ButtonTextStyle(
+                text = data.text,
+                textAlignment = data.textAlignment,
+                textBold = data.textBold,
+                textItalic = data.textItalic,
+                textUnderline = data.textUnderline
+            )
+            else -> error("Unknown widget type")
+        }
+
+        val bedrockBitmap = rememberBedrockButtonBitmap(buttonTextStyle.text.default)
+
         Box(
             modifier = Modifier
                 .buttonSize(data, screenSize)
-                .buttonStyle(
-                    style = style,
-                    isDark = isDark,
-                    isPressed = isPressed
+                .then(
+                    if (bedrockBitmap != null) {
+                        Modifier
+                    } else {
+                        Modifier.buttonStyle(
+                            style = style,
+                            isDark = isDark,
+                            isPressed = isPressed
+                        )
+                    }
                 )
                 .editMode(
                     isEditMode = isEditMode,
@@ -126,45 +176,40 @@ internal fun TextButton(
                 ),
             contentAlignment = Alignment.Center
         ) {
-            val color by buttonContentColorAsState(
-                style = style,
-                isDark = isDark,
-                isPressed = isPressed
-            )
-            val fontSize by buttonFontSizeAsState(
-                style = style,
-                isDark = isDark,
-                isPressed = isPressed
-            )
-            val buttonTextStyle = when (data) {
-                is ObservableNormalData -> ButtonTextStyle(
-                    text = data.text,
-                    textAlignment = data.textAlignment,
-                    textBold = data.textBold,
-                    textItalic = data.textItalic,
-                    textUnderline = data.textUnderline
+            if (bedrockBitmap != null) {
+                Image(
+                    bitmap = bedrockBitmap,
+                    contentDescription = buttonTextStyle.text.default,
+                    contentScale = ContentScale.FillBounds,
+                    filterQuality = FilterQuality.None,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .alpha(if (isPressed) 1.0f else 0.72f)
                 )
-                is ObservableTextData -> ButtonTextStyle(
-                    text = data.text,
-                    textAlignment = data.textAlignment,
-                    textBold = data.textBold,
-                    textItalic = data.textItalic,
-                    textUnderline = data.textUnderline
+            } else {
+                val color by buttonContentColorAsState(
+                    style = style,
+                    isDark = isDark,
+                    isPressed = isPressed
                 )
-                else -> error("Unknown widget type")
+                val fontSize by buttonFontSizeAsState(
+                    style = style,
+                    isDark = isDark,
+                    isPressed = isPressed
+                )
+                RtLText(
+                    text = buttonTextStyle.text.translate(locale),
+                    color = color,
+                    fontSize = fontSize.sp,
+                    textAlign = buttonTextStyle.textAlignment.textAlign,
+                    fontWeight = if (buttonTextStyle.textBold) FontWeight.Bold else null,
+                    fontStyle = if (buttonTextStyle.textItalic) FontStyle.Italic else null,
+                    textDecoration = if (buttonTextStyle.textUnderline) TextDecoration.Underline else null,
+                    style = LocalTextStyle.current.copy(
+                        lineHeight = (fontSize * 1.1).sp
+                    )
+                )
             }
-            RtLText(
-                text = buttonTextStyle.text.translate(locale),
-                color = color,
-                fontSize = fontSize.sp,
-                textAlign = buttonTextStyle.textAlignment.textAlign,
-                fontWeight = if (buttonTextStyle.textBold) FontWeight.Bold else null,
-                fontStyle = if (buttonTextStyle.textItalic) FontStyle.Italic else null,
-                textDecoration = if (buttonTextStyle.textUnderline) TextDecoration.Underline else null,
-                style = LocalTextStyle.current.copy(
-                    lineHeight = (fontSize * 1.1).sp
-                )
-            )
 
             DisposableEffect(Unit) {
                 data.onCompositionStart(eventHandler)
@@ -174,7 +219,6 @@ internal fun TextButton(
             }
         }
     } else {
-        //虚假的控件，使用一个空的组件，只是让Layout有东西能测
         Spacer(
             modifier = Modifier.buttonSize(data, screenSize)
         )
