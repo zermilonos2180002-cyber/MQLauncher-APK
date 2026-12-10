@@ -1,7 +1,7 @@
 {
     "info": {
         "name": {
-            "default": "Bedrock Crosshair Official (MQLauncher)",
+            "default": "Bedrock Pure Touch (MQLauncher)",
             "matchQueue": []
         },
         "author": {
@@ -9,15 +9,15 @@
             "matchQueue": []
         },
         "description": {
-            "default": "Pure Bedrock Joystick + Crosshair layout",
+            "default": "Exact Bedrock Joystick + Tap/Hold layout",
             "matchQueue": []
         },
-        "versionCode": 1,
-        "versionName": "1.0"
+        "versionCode": 3,
+        "versionName": "1.2"
     },
     "layers": [
         {
-            "name": "bedrock_crosshair_hud",
+            "name": "bedrock_hud",
             "uuid": "6df122c8cbf3",
             "hide": false,
             "visibilityType": "always",
@@ -25,13 +25,13 @@
                 {
                     "text": { "default": "ESC", "matchQueue": [] },
                     "uuid": "9f74414211ff444684",
-                    "position": { "x": 4620, "y": 0 },
+                    "position": { "x": 150, "y": 150 },
                     "buttonSize": {
                         "type": "percentage",
-                        "widthDp": 42.0,
+                        "widthDp": 44.0,
                         "heightDp": 36.0,
-                        "widthPercentage": 820,
-                        "heightPercentage": 680,
+                        "widthPercentage": 850,
+                        "heightPercentage": 700,
                         "widthReference": "screen_height",
                         "heightReference": "screen_height"
                     },
@@ -45,13 +45,13 @@
                 {
                     "text": { "default": "T", "matchQueue": [] },
                     "uuid": "eb95c5df997842539a",
-                    "position": { "x": 5180, "y": 0 },
+                    "position": { "x": 4820, "y": 850 },
                     "buttonSize": {
                         "type": "percentage",
-                        "widthDp": 36.0,
-                        "heightDp": 36.0,
-                        "widthPercentage": 680,
-                        "heightPercentage": 680,
+                        "widthDp": 38.0,
+                        "heightDp": 38.0,
+                        "widthPercentage": 720,
+                        "heightPercentage": 720,
                         "widthReference": "screen_height",
                         "heightReference": "screen_height"
                     },
@@ -65,13 +65,13 @@
                 {
                     "text": { "default": "...", "matchQueue": [] },
                     "uuid": "9743e67ed3be4b8bbd",
-                    "position": { "x": 7050, "y": 9050 },
+                    "position": { "x": 6650, "y": 9100 },
                     "buttonSize": {
                         "type": "percentage",
-                        "widthDp": 42.0,
-                        "heightDp": 42.0,
-                        "widthPercentage": 880,
-                        "heightPercentage": 880,
+                        "widthDp": 40.0,
+                        "heightDp": 40.0,
+                        "widthPercentage": 820,
+                        "heightPercentage": 820,
                         "widthReference": "screen_height",
                         "heightReference": "screen_height"
                     },
@@ -85,13 +85,13 @@
                 {
                     "text": { "default": "◄", "matchQueue": [] },
                     "uuid": "7cbfd1caa467471fb4",
-                    "position": { "x": 750, "y": 4600 },
+                    "position": { "x": 7750, "y": 5300 },
                     "buttonSize": {
                         "type": "percentage",
-                        "widthDp": 52.0,
-                        "heightDp": 52.0,
-                        "widthPercentage": 1300,
-                        "heightPercentage": 1300,
+                        "widthDp": 56.0,
+                        "heightDp": 56.0,
+                        "widthPercentage": 1420,
+                        "heightPercentage": 1420,
                         "widthReference": "screen_height",
                         "heightReference": "screen_height"
                     },
@@ -103,35 +103,15 @@
                     "isToggleable": true
                 },
                 {
-                    "text": { "default": "▼", "matchQueue": [] },
-                    "uuid": "53bea7b9f6974f6b9a",
-                    "position": { "x": 7850, "y": 6750 },
-                    "buttonSize": {
-                        "type": "percentage",
-                        "widthDp": 60.0,
-                        "heightDp": 60.0,
-                        "widthPercentage": 1520,
-                        "heightPercentage": 1520,
-                        "widthReference": "screen_height",
-                        "heightReference": "screen_height"
-                    },
-                    "buttonStyle": "bedrock_btn",
-                    "visibilityType": "in_game",
-                    "clickEvents": [ { "type": "key", "key": "GLFW_KEY_LEFT_SHIFT" } ],
-                    "isSwipple": false,
-                    "isPenetrable": false,
-                    "isToggleable": true
-                },
-                {
                     "text": { "default": "▲", "matchQueue": [] },
                     "uuid": "ece30bbe48204713ae",
-                    "position": { "x": 8950, "y": 6750 },
+                    "position": { "x": 8850, "y": 4650 },
                     "buttonSize": {
                         "type": "percentage",
-                        "widthDp": 60.0,
-                        "heightDp": 60.0,
-                        "widthPercentage": 1520,
-                        "heightPercentage": 1520,
+                        "widthDp": 56.0,
+                        "heightDp": 56.0,
+                        "widthPercentage": 1420,
+                        "heightPercentage": 1420,
                         "widthReference": "screen_height",
                         "heightReference": "screen_height"
                     },
@@ -141,13 +121,33 @@
                     "isSwipple": false,
                     "isPenetrable": false,
                     "isToggleable": false
+                },
+                {
+                    "text": { "default": "▼", "matchQueue": [] },
+                    "uuid": "53bea7b9f6974f6b9a",
+                    "position": { "x": 8850, "y": 6400 },
+                    "buttonSize": {
+                        "type": "percentage",
+                        "widthDp": 56.0,
+                        "heightDp": 56.0,
+                        "widthPercentage": 1420,
+                        "heightPercentage": 1420,
+                        "widthReference": "screen_height",
+                        "heightReference": "screen_height"
+                    },
+                    "buttonStyle": "bedrock_btn",
+                    "visibilityType": "in_game",
+                    "clickEvents": [ { "type": "key", "key": "GLFW_KEY_LEFT_SHIFT" } ],
+                    "isSwipple": false,
+                    "isPenetrable": false,
+                    "isToggleable": true
                 }
             ],
             "joystickButtons": [
                 {
                     "uuid": "b581292c47294e099d",
-                    "position": { "x": 1150, "y": 7300 },
-                    "sizePercentage": 3300,
+                    "position": { "x": 1150, "y": 7200 },
+                    "sizePercentage": 3400,
                     "lockEvents": []
                 }
             ]
