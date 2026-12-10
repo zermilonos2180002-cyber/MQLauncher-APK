@@ -18,7 +18,6 @@
 
 package com.movtery.layer_controller.layout
 
-import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
@@ -45,6 +44,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
+import androidx.core.graphics.drawable.toBitmap
 import com.movtery.layer_controller.data.TextAlignment
 import com.movtery.layer_controller.event.EventHandler
 import com.movtery.layer_controller.observable.DefaultObservableButtonStyle
@@ -85,7 +86,7 @@ private fun rememberBedrockButtonBitmap(rawText: String): ImageBitmap? {
     return remember(resName) {
         val resId = context.resources.getIdentifier(resName, "drawable", context.packageName)
         if (resId != 0) {
-            BitmapFactory.decodeResource(context.resources, resId)?.asImageBitmap()
+            ContextCompat.getDrawable(context, resId)?.toBitmap()?.asImageBitmap()
         } else {
             null
         }
