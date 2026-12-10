@@ -1,5 +1,5 @@
 /*
- * Zalith Launcher 2
+ * MQLauncher (based on Zalith Launcher 2)
  * Copyright (C) 2025-2026 MovTery <movtery228@qq.com> and contributors
  *
  * This program is free software: you can redistribute it and/or modify
@@ -164,9 +164,9 @@ object ControlSettings : SettingsRegistry() {
     val gamepadCameraSensitivity = intSetting("gamepadCameraSensitivity", 100, 25..300)
 
     /**
-     * 手势控制
+     * 手势控制 (Bedrock Tap = Right Click, Long Press = Left Click)
      */
-    val gestureControl = boolSetting("gestureControl", false)
+    val gestureControl = boolSetting("gestureControl", true)
 
     /**
      * 手势控制点击时触发的鼠标按钮
@@ -181,7 +181,7 @@ object ControlSettings : SettingsRegistry() {
     /**
      * 手势控制长按延迟
      */
-    val gestureLongPressDelay = intSetting("gestureLongPressDelay", 300, 100..1000)
+    val gestureLongPressDelay = intSetting("gestureLongPressDelay", 250, 100..1000)
 
     /**
      * 陀螺仪控制
