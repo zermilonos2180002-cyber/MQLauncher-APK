@@ -31,7 +31,7 @@ import com.movtery.zalithlauncher.ui.theme.ColorThemeType
 object LauncherSettings : SettingsRegistry() {
     /**
      * 颜色主题色
-     * 默认使用我的世界绿色主题 (MQLauncher)
+     * 默认使用 Minecraft 绿色主题
      */
     val launcherColorTheme = enumSetting(
         "launcherColorTheme",
@@ -51,7 +51,7 @@ object LauncherSettings : SettingsRegistry() {
     /**
      * 启动器UI深色主题
      */
-    val launcherDarkMode = enumSetting("launcherDarkMode", DarkMode.Dark)
+    val launcherDarkMode = enumSetting("launcherDarkMode", DarkMode.Enable)
 
     /**
      * 启动器语言
