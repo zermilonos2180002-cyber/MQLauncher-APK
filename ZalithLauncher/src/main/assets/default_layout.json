@@ -20,12 +20,24 @@
             "name": "bedrock_hud",
             "uuid": "6df122c8cbf3",
             "hide": false,
+            "hideWhenMouse": false,
+            "hideWhenGamepad": true,
             "visibilityType": "always",
             "normalButtons": [
                 {
-                    "text": { "default": "ESC", "matchQueue": [] },
+                    "text": {
+                        "default": "ESC",
+                        "matchQueue": []
+                    },
+                    "textAlignment": "center",
+                    "textBold": false,
+                    "textItalic": false,
+                    "textUnderline": false,
                     "uuid": "9f74414211ff444684",
-                    "position": { "x": 150, "y": 150 },
+                    "position": {
+                        "x": 150,
+                        "y": 150
+                    },
                     "buttonSize": {
                         "type": "percentage",
                         "widthDp": 40.0,
@@ -35,17 +47,32 @@
                         "widthReference": "screen_height",
                         "heightReference": "screen_height"
                     },
-                    "buttonStyle": "bedrock_btn",
+                    "styleId": "bedrock_btn",
                     "visibilityType": "always",
-                    "clickEvents": [ { "type": "key", "key": "GLFW_KEY_ESCAPE" } ],
+                    "clickEvents": [
+                        {
+                            "type": "key",
+                            "key": "GLFW_KEY_ESCAPE"
+                        }
+                    ],
                     "isSwipple": false,
                     "isPenetrable": false,
                     "isToggleable": false
                 },
                 {
-                    "text": { "default": "K", "matchQueue": [] },
+                    "text": {
+                        "default": "K",
+                        "matchQueue": []
+                    },
+                    "textAlignment": "center",
+                    "textBold": false,
+                    "textItalic": false,
+                    "textUnderline": false,
                     "uuid": "a1b2c3d4e5f6471199",
-                    "position": { "x": 9850, "y": 150 },
+                    "position": {
+                        "x": 9850,
+                        "y": 150
+                    },
                     "buttonSize": {
                         "type": "percentage",
                         "widthDp": 40.0,
@@ -55,17 +82,31 @@
                         "widthReference": "screen_height",
                         "heightReference": "screen_height"
                     },
-                    "buttonStyle": "bedrock_btn",
+                    "styleId": "bedrock_btn",
                     "visibilityType": "always",
-                    "clickEvents": [ { "type": "switch_ime" } ],
+                    "clickEvents": [
+                        {
+                            "type": "switch_ime"
+                        }
+                    ],
                     "isSwipple": false,
                     "isPenetrable": false,
                     "isToggleable": false
                 },
                 {
-                    "text": { "default": "T", "matchQueue": [] },
+                    "text": {
+                        "default": "T",
+                        "matchQueue": []
+                    },
+                    "textAlignment": "center",
+                    "textBold": false,
+                    "textItalic": false,
+                    "textUnderline": false,
                     "uuid": "eb95c5df997842539a",
-                    "position": { "x": 4840, "y": 950 },
+                    "position": {
+                        "x": 4840,
+                        "y": 950
+                    },
                     "buttonSize": {
                         "type": "percentage",
                         "widthDp": 38.0,
@@ -75,17 +116,32 @@
                         "widthReference": "screen_height",
                         "heightReference": "screen_height"
                     },
-                    "buttonStyle": "bedrock_btn",
+                    "styleId": "bedrock_btn",
                     "visibilityType": "in_game",
-                    "clickEvents": [ { "type": "key", "key": "GLFW_KEY_T" } ],
+                    "clickEvents": [
+                        {
+                            "type": "key",
+                            "key": "GLFW_KEY_T"
+                        }
+                    ],
                     "isSwipple": false,
                     "isPenetrable": false,
                     "isToggleable": false
                 },
                 {
-                    "text": { "default": "...", "matchQueue": [] },
+                    "text": {
+                        "default": "...",
+                        "matchQueue": []
+                    },
+                    "textAlignment": "center",
+                    "textBold": false,
+                    "textItalic": false,
+                    "textUnderline": false,
                     "uuid": "9743e67ed3be4b8bbd",
-                    "position": { "x": 6560, "y": 9250 },
+                    "position": {
+                        "x": 6560,
+                        "y": 9250
+                    },
                     "buttonSize": {
                         "type": "percentage",
                         "widthDp": 38.0,
@@ -95,17 +151,32 @@
                         "widthReference": "screen_height",
                         "heightReference": "screen_height"
                     },
-                    "buttonStyle": "bedrock_btn",
+                    "styleId": "bedrock_btn",
                     "visibilityType": "in_game",
-                    "clickEvents": [ { "type": "key", "key": "GLFW_KEY_E" } ],
+                    "clickEvents": [
+                        {
+                            "type": "key",
+                            "key": "GLFW_KEY_E"
+                        }
+                    ],
                     "isSwipple": false,
                     "isPenetrable": false,
                     "isToggleable": false
                 },
                 {
-                    "text": { "default": "◄", "matchQueue": [] },
+                    "text": {
+                        "default": "◄",
+                        "matchQueue": []
+                    },
+                    "textAlignment": "center",
+                    "textBold": false,
+                    "textItalic": false,
+                    "textUnderline": false,
                     "uuid": "7cbfd1caa467471fb4",
-                    "position": { "x": 7750, "y": 5300 },
+                    "position": {
+                        "x": 7750,
+                        "y": 5300
+                    },
                     "buttonSize": {
                         "type": "percentage",
                         "widthDp": 56.0,
@@ -115,17 +186,32 @@
                         "widthReference": "screen_height",
                         "heightReference": "screen_height"
                     },
-                    "buttonStyle": "bedrock_btn",
+                    "styleId": "bedrock_btn",
                     "visibilityType": "in_game",
-                    "clickEvents": [ { "type": "key", "key": "GLFW_KEY_LEFT_CONTROL" } ],
+                    "clickEvents": [
+                        {
+                            "type": "key",
+                            "key": "GLFW_KEY_LEFT_CONTROL"
+                        }
+                    ],
                     "isSwipple": false,
                     "isPenetrable": false,
                     "isToggleable": true
                 },
                 {
-                    "text": { "default": "▲", "matchQueue": [] },
+                    "text": {
+                        "default": "▲",
+                        "matchQueue": []
+                    },
+                    "textAlignment": "center",
+                    "textBold": false,
+                    "textItalic": false,
+                    "textUnderline": false,
                     "uuid": "ece30bbe48204713ae",
-                    "position": { "x": 8850, "y": 4650 },
+                    "position": {
+                        "x": 8850,
+                        "y": 4650
+                    },
                     "buttonSize": {
                         "type": "percentage",
                         "widthDp": 56.0,
@@ -135,17 +221,32 @@
                         "widthReference": "screen_height",
                         "heightReference": "screen_height"
                     },
-                    "buttonStyle": "bedrock_btn",
+                    "styleId": "bedrock_btn",
                     "visibilityType": "in_game",
-                    "clickEvents": [ { "type": "key", "key": "GLFW_KEY_SPACE" } ],
+                    "clickEvents": [
+                        {
+                            "type": "key",
+                            "key": "GLFW_KEY_SPACE"
+                        }
+                    ],
                     "isSwipple": false,
                     "isPenetrable": false,
                     "isToggleable": false
                 },
                 {
-                    "text": { "default": "▼", "matchQueue": [] },
+                    "text": {
+                        "default": "▼",
+                        "matchQueue": []
+                    },
+                    "textAlignment": "center",
+                    "textBold": false,
+                    "textItalic": false,
+                    "textUnderline": false,
                     "uuid": "53bea7b9f6974f6b9a",
-                    "position": { "x": 8850, "y": 6400 },
+                    "position": {
+                        "x": 8850,
+                        "y": 6400
+                    },
                     "buttonSize": {
                         "type": "percentage",
                         "widthDp": 56.0,
@@ -155,20 +256,109 @@
                         "widthReference": "screen_height",
                         "heightReference": "screen_height"
                     },
-                    "buttonStyle": "bedrock_btn",
+                    "styleId": "bedrock_btn",
                     "visibilityType": "in_game",
-                    "clickEvents": [ { "type": "key", "key": "GLFW_KEY_LEFT_SHIFT" } ],
+                    "clickEvents": [
+                        {
+                            "type": "key",
+                            "key": "GLFW_KEY_LEFT_SHIFT"
+                        }
+                    ],
                     "isSwipple": false,
                     "isPenetrable": false,
                     "isToggleable": true
                 }
             ],
+            "textBoxes": [],
             "joystickButtons": [
                 {
                     "uuid": "b581292c47294e099d",
-                    "position": { "x": 1150, "y": 7200 },
-                    "sizePercentage": 3400,
-                    "lockEvents": []
+                    "position": {
+                        "x": 1150,
+                        "y": 7200
+                    },
+                    "buttonSize": {
+                        "type": "percentage",
+                        "widthDp": 120.0,
+                        "heightDp": 120.0,
+                        "widthPercentage": 3400,
+                        "heightPercentage": 3400,
+                        "widthReference": "screen_height",
+                        "heightReference": "screen_height"
+                    },
+                    "joystickStyleId": "bedrock_joystick",
+                    "visibilityType": "in_game",
+                    "deadZoneRatio": 0.25,
+                    "lockThreshold": 0.85,
+                    "canLock": true,
+                    "triggerMode": "drag",
+                    "lockEvents": [],
+                    "directionEvents": {
+                        "North": [
+                            {
+                                "type": "key",
+                                "key": "GLFW_KEY_W"
+                            }
+                        ],
+                        "NorthEast": [
+                            {
+                                "type": "key",
+                                "key": "GLFW_KEY_W"
+                            },
+                            {
+                                "type": "key",
+                                "key": "GLFW_KEY_D"
+                            }
+                        ],
+                        "East": [
+                            {
+                                "type": "key",
+                                "key": "GLFW_KEY_D"
+                            }
+                        ],
+                        "SouthEast": [
+                            {
+                                "type": "key",
+                                "key": "GLFW_KEY_S"
+                            },
+                            {
+                                "type": "key",
+                                "key": "GLFW_KEY_D"
+                            }
+                        ],
+                        "South": [
+                            {
+                                "type": "key",
+                                "key": "GLFW_KEY_S"
+                            }
+                        ],
+                        "SouthWest": [
+                            {
+                                "type": "key",
+                                "key": "GLFW_KEY_S"
+                            },
+                            {
+                                "type": "key",
+                                "key": "GLFW_KEY_A"
+                            }
+                        ],
+                        "West": [
+                            {
+                                "type": "key",
+                                "key": "GLFW_KEY_A"
+                            }
+                        ],
+                        "NorthWest": [
+                            {
+                                "type": "key",
+                                "key": "GLFW_KEY_W"
+                            },
+                            {
+                                "type": "key",
+                                "key": "GLFW_KEY_A"
+                            }
+                        ]
+                    }
                 }
             ]
         }
@@ -190,8 +380,18 @@
                 "pressedBorderWidth": 2,
                 "borderColor": 3019898879,
                 "pressedBorderColor": 4294967295,
-                "borderRadius": { "topStart": 10.0, "topEnd": 10.0, "bottomEnd": 10.0, "bottomStart": 10.0 },
-                "pressedBorderRadius": { "topStart": 10.0, "topEnd": 10.0, "bottomEnd": 10.0, "bottomStart": 10.0 }
+                "borderRadius": {
+                    "topStart": 10.0,
+                    "topEnd": 10.0,
+                    "bottomEnd": 10.0,
+                    "bottomStart": 10.0
+                },
+                "pressedBorderRadius": {
+                    "topStart": 10.0,
+                    "topEnd": 10.0,
+                    "bottomEnd": 10.0,
+                    "bottomStart": 10.0
+                }
             },
             "darkStyle": {
                 "alpha": 0.42,
@@ -204,8 +404,51 @@
                 "pressedBorderWidth": 2,
                 "borderColor": 3019898879,
                 "pressedBorderColor": 4294967295,
-                "borderRadius": { "topStart": 10.0, "topEnd": 10.0, "bottomEnd": 10.0, "bottomStart": 10.0 },
-                "pressedBorderRadius": { "topStart": 10.0, "topEnd": 10.0, "bottomEnd": 10.0, "bottomStart": 10.0 }
+                "borderRadius": {
+                    "topStart": 10.0,
+                    "topEnd": 10.0,
+                    "bottomEnd": 10.0,
+                    "bottomStart": 10.0
+                },
+                "pressedBorderRadius": {
+                    "topStart": 10.0,
+                    "topEnd": 10.0,
+                    "bottomEnd": 10.0,
+                    "bottomStart": 10.0
+                }
+            }
+        }
+    ],
+    "joystickStyles": [
+        {
+            "name": "bedrock_joystick",
+            "uuid": "bedrock_joystick",
+            "commonStyle": true,
+            "lightStyle": {
+                "alpha": 0.45,
+                "backgroundColor": 2149589024,
+                "joystickColor": 4294967295,
+                "joystickCanLockColor": 4286180863,
+                "joystickLockedColor": 4283215696,
+                "lockMarkColor": 4294967295,
+                "borderColor": 3019898879,
+                "borderWidthRatio": 4,
+                "backgroundShape": 50,
+                "joystickShape": 50,
+                "joystickSize": 0.42
+            },
+            "darkStyle": {
+                "alpha": 0.45,
+                "backgroundColor": 2149589024,
+                "joystickColor": 4294967295,
+                "joystickCanLockColor": 4286180863,
+                "joystickLockedColor": 4283215696,
+                "lockMarkColor": 4294967295,
+                "borderColor": 3019898879,
+                "borderWidthRatio": 4,
+                "backgroundShape": 50,
+                "joystickShape": 50,
+                "joystickSize": 0.42
             }
         }
     ],
