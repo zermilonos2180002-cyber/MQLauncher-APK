@@ -12,8 +12,8 @@
             "default": "Exact Bedrock Joystick + Tap/Hold layout",
             "matchQueue": []
         },
-        "versionCode": 5,
-        "versionName": "1.4"
+        "versionCode": 7,
+        "versionName": "1.6"
     },
     "layers": [
         {
@@ -38,6 +38,26 @@
                     "buttonStyle": "bedrock_btn",
                     "visibilityType": "always",
                     "clickEvents": [ { "type": "key", "key": "GLFW_KEY_ESCAPE" } ],
+                    "isSwipple": false,
+                    "isPenetrable": false,
+                    "isToggleable": false
+                },
+                {
+                    "text": { "default": "K", "matchQueue": [] },
+                    "uuid": "a1b2c3d4e5f6471199",
+                    "position": { "x": 9850, "y": 150 },
+                    "buttonSize": {
+                        "type": "percentage",
+                        "widthDp": 40.0,
+                        "heightDp": 40.0,
+                        "widthPercentage": 780,
+                        "heightPercentage": 780,
+                        "widthReference": "screen_height",
+                        "heightReference": "screen_height"
+                    },
+                    "buttonStyle": "bedrock_btn",
+                    "visibilityType": "always",
+                    "clickEvents": [ { "type": "switch_ime" } ],
                     "isSwipple": false,
                     "isPenetrable": false,
                     "isToggleable": false
