@@ -39,12 +39,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.FilterQuality
-import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -53,17 +50,13 @@ import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.input.pointer.PointerId
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.core.content.ContextCompat
-import androidx.core.graphics.drawable.toBitmap
 import com.movtery.layer_controller.data.JoystickDirection
 import com.movtery.layer_controller.event.EventHandler
 import com.movtery.layer_controller.observable.DefaultObservableJoystickStyle
@@ -79,20 +72,6 @@ import com.movtery.layer_controller.utils.buttonSize
 import com.movtery.layer_controller.utils.editMode
 import com.movtery.layer_controller.utils.snap.GuideLine
 import com.movtery.layer_controller.utils.snap.SnapMode
-import kotlin.math.roundToInt
-
-@Composable
-private fun rememberDrawableBitmap(resName: String): ImageBitmap? {
-    val context = LocalContext.current
-    return remember(resName) {
-        val resId = context.resources.getIdentifier(resName, "drawable", context.packageName)
-        if (resId != 0) {
-            ContextCompat.getDrawable(context, resId)?.toBitmap()?.asImageBitmap()
-        } else {
-            null
-        }
-    }
-}
 
 /**
  * 摇杆控件渲染组件
@@ -122,10 +101,7 @@ internal fun JoystickWidgetRenderer(
     val density = LocalDensity.current
     val layoutDirection = LocalLayoutDirection.current
 
-    val bedrockBgBitmap = rememberDrawableBitmap("ic_bedrock_joystick_bg")
-    val bedrockStickBitmap = rememberDrawableBitmap("ic_bedrock_joystick_stick")
-    val hasBedrockTextures = bedrockBgBitmap != null && bedrockStickBitmap != null
-
+    // 获取样式
     val joystickStyle = data.joystickStyleId?.let { id ->
         joystickStyles.find { it.uuid == id }
     }
@@ -136,6 +112,9 @@ internal fun JoystickWidgetRenderer(
         joystickStyle?.darkStyle ?: DefaultObservableJoystickStyle.darkStyle
     }
 
+    //已经经过验证，如果使用Modifier.alpha设置不透明度，会导致摇杆强制裁切超出范围的内容
+    //graphicsLayer(alpha = alpha, clip = false)也一样
+    //这里暂时只能统一修改颜色的alpha
     val alpha = themeConfig.alpha
     val currentBackgroundColor = remember(themeConfig.backgroundColor, alpha) {
         themeConfig.backgroundColor.applyAlpha(alpha)
@@ -156,9 +135,9 @@ internal fun JoystickWidgetRenderer(
         themeConfig.borderColor.applyAlpha(alpha)
     }
 
-    val backgroundShape = remember(themeConfig.backgroundShape, hasBedrockTextures) {
-        if (hasBedrockTextures) RoundedCornerShape(0.dp)
-        else if (themeConfig.backgroundShape == 50) CircleShape
+    // 形状
+    val backgroundShape = remember(themeConfig.backgroundShape) {
+        if (themeConfig.backgroundShape == 50) CircleShape
         else RoundedCornerShape(percent = themeConfig.backgroundShape)
     }
     val joystickShape = remember(themeConfig.joystickShape) {
@@ -166,17 +145,20 @@ internal fun JoystickWidgetRenderer(
         else RoundedCornerShape(percent = themeConfig.joystickShape)
     }
 
+    // 边框宽度比例
     val borderWidthRatio = remember(themeConfig.borderWidthRatio) {
         (themeConfig.borderWidthRatio.toFloat() / 100f).coerceIn(0.0f, 0.5f)
     }
 
-    val joystickSizeRatio = remember(themeConfig.joystickSize, hasBedrockTextures) {
-        if (hasBedrockTextures) 0.42f
-        else themeConfig.joystickSize.coerceIn(0.0f, 1.0f)
+    // 摇杆头大小
+    val joystickSizeRatio = remember(themeConfig.joystickSize) {
+        themeConfig.joystickSize.coerceIn(0.0f, 1.0f)
     }
 
+    // 当大小变化时重新初始化
     var currentSize by remember { mutableStateOf(IntSize.Zero) }
 
+    // 缓存绘制对象，拖动摇杆导致的连续重绘不再重复创建轮廓与路径
     val drawCache = remember(
         backgroundShape, joystickShape, currentSize,
         borderWidthRatio, joystickSizeRatio, layoutDirection, density
@@ -197,6 +179,7 @@ internal fun JoystickWidgetRenderer(
         }
     }
 
+    // 当形状变化时重新计算区域
     LaunchedEffect(backgroundShape) {
         if (visible && currentSize != IntSize.Zero) {
             val sizePx = Size(currentSize.width.toFloat(), currentSize.height.toFloat())
@@ -214,6 +197,7 @@ internal fun JoystickWidgetRenderer(
                 .onSizeChanged { size ->
                     currentSize = size
                     if (size != IntSize.Zero) {
+                        // 计算并设置背景区域
                         val sizePx = Size(size.width.toFloat(), size.height.toFloat())
                         data.backgroundRegion = backgroundShape.toRegion(
                             size = sizePx,
@@ -258,55 +242,35 @@ internal fun JoystickWidgetRenderer(
                 val cache = drawCache ?: return@Canvas
                 val bgCenter = Offset(size.width / 2f, size.height / 2f)
 
-                if (hasBedrockTextures && bedrockBgBitmap != null && bedrockStickBitmap != null) {
-                    val isActive = data.activePointer != null || data.isLocked
-                    drawImage(
-                        image = bedrockBgBitmap,
-                        dstOffset = IntOffset.Zero,
-                        dstSize = IntSize(size.width.roundToInt(), size.height.roundToInt()),
-                        alpha = if (isActive) 0.85f else 0.65f,
-                        filterQuality = FilterQuality.None
-                    )
+                // 背景层
+                drawBackgroundLayer(
+                    cache = cache,
+                    backgroundColor = currentBackgroundColor,
+                    borderColor = currentBorderColor
+                )
 
-                    val knobSizeInt = cache.knobSize.roundToInt().coerceAtLeast(1)
-                    val knobLeft = (bgCenter.x + data.knobOffset.x - knobSizeInt / 2f).roundToInt()
-                    val knobTop = (bgCenter.y + data.knobOffset.y - knobSizeInt / 2f).roundToInt()
+                // 摇杆头
+                drawJoystick(
+                    outline = cache.knobOutline,
+                    color = when {
+                        data.isLocked -> currentJoystickLockedColor
+                        data.canLockState -> currentJoystickCanLockColor
+                        else -> currentJoystickColor
+                    },
+                    center = Offset(
+                        bgCenter.x + data.knobOffset.x,
+                        bgCenter.y + data.knobOffset.y
+                    ),
+                    size = cache.knobSize
+                )
 
-                    drawImage(
-                        image = bedrockStickBitmap,
-                        dstOffset = IntOffset(knobLeft, knobTop),
-                        dstSize = IntSize(knobSizeInt, knobSizeInt),
-                        alpha = if (isActive) 1.0f else 0.85f,
-                        filterQuality = FilterQuality.None
+                // 绘制锁定标记
+                if (data.isLocked) {
+                    drawCircle(
+                        color = currentLockMarkColor,
+                        center = Offset(bgCenter.x, 0f),
+                        radius = 4f
                     )
-                } else {
-                    drawBackgroundLayer(
-                        cache = cache,
-                        backgroundColor = currentBackgroundColor,
-                        borderColor = currentBorderColor
-                    )
-
-                    drawJoystick(
-                        outline = cache.knobOutline,
-                        color = when {
-                            data.isLocked -> currentJoystickLockedColor
-                            data.canLockState -> currentJoystickCanLockColor
-                            else -> currentJoystickColor
-                        },
-                        center = Offset(
-                            bgCenter.x + data.knobOffset.x,
-                            bgCenter.y + data.knobOffset.y
-                        ),
-                        size = cache.knobSize
-                    )
-
-                    if (data.isLocked) {
-                        drawCircle(
-                            color = currentLockMarkColor,
-                            center = Offset(bgCenter.x, 0f),
-                            radius = 4f
-                        )
-                    }
                 }
             }
 
@@ -328,6 +292,9 @@ internal fun JoystickWidgetRenderer(
     }
 }
 
+/**
+ * 绘制背景层
+ */
 private fun DrawScope.drawBackgroundLayer(
     cache: DrawCache,
     backgroundColor: Color,
@@ -349,6 +316,9 @@ private fun DrawScope.drawBackgroundLayer(
     }
 }
 
+/**
+ * 绘制摇杆层
+ */
 private fun DrawScope.drawJoystick(
     outline: Outline,
     color: Color,
@@ -366,6 +336,9 @@ private fun DrawScope.drawJoystick(
     }
 }
 
+/**
+ * 缓存的绘制对象
+ */
 private class DrawCache(
     val backgroundOutline: Outline,
     val backgroundClipPath: Path,
