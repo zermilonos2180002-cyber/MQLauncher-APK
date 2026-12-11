@@ -12,8 +12,8 @@
             "default": "Exact Bedrock Joystick + Tap/Hold layout",
             "matchQueue": []
         },
-        "versionCode": 4,
-        "versionName": "1.3"
+        "versionCode": 5,
+        "versionName": "1.4"
     },
     "layers": [
         {
@@ -160,32 +160,32 @@
             "animateSwap": false,
             "commonStyle": false,
             "lightStyle": {
-                "alpha": 0.0,
-                "pressedAlpha": 0.0,
-                "backgroundColor": 0,
-                "pressedBackgroundColor": 0,
+                "alpha": 0.42,
+                "pressedAlpha": 0.78,
+                "backgroundColor": 2149589024,
+                "pressedBackgroundColor": 3439329279,
                 "contentColor": 4294967295,
-                "pressedContentColor": 4294967295,
-                "borderWidth": 0,
-                "pressedBorderWidth": 0,
-                "borderColor": 0,
-                "pressedBorderColor": 0,
-                "borderRadius": { "topStart": 0.0, "topEnd": 0.0, "bottomEnd": 0.0, "bottomStart": 0.0 },
-                "pressedBorderRadius": { "topStart": 0.0, "topEnd": 0.0, "bottomEnd": 0.0, "bottomStart": 0.0 }
+                "pressedContentColor": 4279308561,
+                "borderWidth": 2,
+                "pressedBorderWidth": 2,
+                "borderColor": 3019898879,
+                "pressedBorderColor": 4294967295,
+                "borderRadius": { "topStart": 10.0, "topEnd": 10.0, "bottomEnd": 10.0, "bottomStart": 10.0 },
+                "pressedBorderRadius": { "topStart": 10.0, "topEnd": 10.0, "bottomEnd": 10.0, "bottomStart": 10.0 }
             },
             "darkStyle": {
-                "alpha": 0.0,
-                "pressedAlpha": 0.0,
-                "backgroundColor": 0,
-                "pressedBackgroundColor": 0,
+                "alpha": 0.42,
+                "pressedAlpha": 0.78,
+                "backgroundColor": 2149589024,
+                "pressedBackgroundColor": 3439329279,
                 "contentColor": 4294967295,
-                "pressedContentColor": 4294967295,
-                "borderWidth": 0,
-                "pressedBorderWidth": 0,
-                "borderColor": 0,
-                "pressedBorderColor": 0,
-                "borderRadius": { "topStart": 0.0, "topEnd": 0.0, "bottomEnd": 0.0, "bottomStart": 0.0 },
-                "pressedBorderRadius": { "topStart": 0.0, "topEnd": 0.0, "bottomEnd": 0.0, "bottomStart": 0.0 }
+                "pressedContentColor": 4279308561,
+                "borderWidth": 2,
+                "pressedBorderWidth": 2,
+                "borderColor": 3019898879,
+                "pressedBorderColor": 4294967295,
+                "borderRadius": { "topStart": 10.0, "topEnd": 10.0, "bottomEnd": 10.0, "bottomStart": 10.0 },
+                "pressedBorderRadius": { "topStart": 10.0, "topEnd": 10.0, "bottomEnd": 10.0, "bottomStart": 10.0 }
             }
         }
     ],
