@@ -494,7 +494,7 @@ fun LoginMenuDialog(
                                     onDismissRequest()
                                 }
                             )
-                            //离线登录
+                            //MQLAccount 登录
                             LoginItem(
                                 modifier = Modifier.fillMaxWidth(),
                                 title = stringResource(R.string.account_type_local),
@@ -777,6 +777,10 @@ fun LocalLoginDialog(
     /** 用户输入的用户名 */
     var userName by rememberSaveable { mutableStateOf("") }
 
+    /** 用户输入的密码 */
+    var password by rememberSaveable { mutableStateOf("") }
+    var showPassword by rememberSaveable { mutableStateOf(false) }
+
     /** 用户名是否无效 */
     var isUserNameInvalid by rememberSaveable { mutableStateOf(false) }
 
@@ -809,6 +813,25 @@ fun LocalLoginDialog(
 
     var editUUID by rememberSaveable { mutableStateOf(false) }
 
+    val confirmAction = {
+        if (userName.isNotEmpty() && password.isNotEmpty()) {
+            if (userUUID.isNotEmpty()) {
+                runCatching {
+                    val uuid = accountUUID(userUUID)
+                    val uuidString = accountUUID(uuid)
+                    onConfirm(isUserNameInvalid, userName, uuidString)
+                }
+            } else {
+                //如果未填写UUID，则默认使用待定UUID
+                onConfirm(
+                    isUserNameInvalid,
+                    userName,
+                    pendingUUID.takeIf { it.isNotEmpty() }
+                )
+            }
+        }
+    }
+
     AppDialog(
         onDismissRequest = onDismissRequest,
         properties = DialogProperties(decorFitsSystemWindows = false)
@@ -840,6 +863,9 @@ fun LocalLoginDialog(
                     Spacer(modifier = Modifier.size(16.dp))
 
                     val scrollState = rememberScrollState()
+                    val passwordFocus = remember { FocusRequester() }
+                    val focusManager = LocalFocusManager.current
+
                     Column(
                         modifier = Modifier
                             .fadeEdge(state = scrollState)
@@ -877,6 +903,72 @@ fun LocalLoginDialog(
                                     Text(text = errorText)
                                 }
                             },
+                            keyboardOptions = KeyboardOptions.Default.copy(
+                                imeAction = ImeAction.Next
+                            ),
+                            keyboardActions = KeyboardActions(
+                                onNext = {
+                                    passwordFocus.requestFocus()
+                                }
+                            ),
+                            singleLine = true,
+                            shape = MaterialTheme.shapes.large
+                        )
+
+                        Spacer(modifier = Modifier.size(8.dp))
+
+                        SingleLineTextCheck(
+                            text = password,
+                            onSingleLined = { password = it }
+                        )
+
+                        OwnOutlinedTextField(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .focusRequester(passwordFocus),
+                            value = password,
+                            onValueChange = {
+                                password = it
+                            },
+                            isError = password.isEmpty(),
+                            label = { Text(text = stringResource(R.string.account_label_password)) },
+                            visualTransformation = if (showPassword) {
+                                VisualTransformation.None
+                            } else {
+                                PasswordVisualTransformation()
+                            },
+                            colors = TextFieldDefaults.colors(
+                                unfocusedContainerColor = Transparent,
+                            ),
+                            trailingIcon = {
+                                IconButton(onClick = { showPassword = !showPassword }) {
+                                    Icon(
+                                        painter = painterResource(
+                                            if (showPassword) {
+                                                R.drawable.ic_visibility_outlined
+                                            } else {
+                                                R.drawable.ic_visibility_off_outlined
+                                            }
+                                        ),
+                                        contentDescription = stringResource(R.string.account_label_password)
+                                    )
+                                }
+                            },
+                            supportingText = {
+                                if (password.isEmpty()) {
+                                    Text(text = stringResource(R.string.account_supporting_password_invalid_empty))
+                                }
+                            },
+                            keyboardOptions = KeyboardOptions.Default.copy(
+                                imeAction = ImeAction.Done,
+                                keyboardType = KeyboardType.Password
+                            ),
+                            keyboardActions = KeyboardActions(
+                                onDone = {
+                                    focusManager.clearFocus(true)
+                                    confirmAction()
+                                }
+                            ),
                             singleLine = true,
                             shape = MaterialTheme.shapes.large
                         )
@@ -996,23 +1088,8 @@ fun LocalLoginDialog(
                         }
                         Button(
                             modifier = Modifier.weight(1f),
-                            onClick = {
-                                if (userName.isNotEmpty()) {
-                                    if (userUUID.isNotEmpty()) {
-                                        runCatching {
-                                            val uuid = accountUUID(userUUID)
-                                            val uuidString = accountUUID(uuid)
-                                            onConfirm(isUserNameInvalid, userName, uuidString)
-                                        }
-                                    } else {
-                                        //如果未填写UUID，则默认使用待定UUID
-                                        onConfirm(
-                                            isUserNameInvalid,
-                                            userName,
-                                            pendingUUID.takeIf { it.isNotEmpty() })
-                                    }
-                                }
-                            }
+                            enabled = userName.isNotEmpty() && password.isNotEmpty(),
+                            onClick = confirmAction
                         ) {
                             MarqueeText(text = stringResource(R.string.generic_confirm))
                         }
